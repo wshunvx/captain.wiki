@@ -23,43 +23,59 @@ Maven、Gradle等的二进制文件和依赖信息可以在 [http://search.maven
 </dependencyManagement>
 ```
 
-Example for Maven:
+在开始前，对目录结构认识（多工程结构）:
+* netflix_auth 鉴权中心
+* netflix_common 通用模块
+* netflix_dashboard 控制模块（服务调用者）
+* netflix_netty_http 控制模块（服务提供者）
+* netflix_server 注册中心
+* netflix_zuul 网关路由总入口
+* netflix_zuul_http 控制模块（服务提供者），保留netflix_netty_http所有功能为其额外定制
+* webflux_adapter 实例依赖（webflux 模块, 遵循spring-boot-starter-webflux）
+* webmvc_adapter 实例依赖（webmvc 模块, 遵循spring-boot-starter-web）
+* pom.xml
 
+以webmvc项目为例：
 ```xml
 <dependency>
-    <groupId>com.netflix.zuul</groupId>
-    <artifactId>zuul-core</artifactId>
-    <version>2.1.5</version>
+    <groupId>com.github.wshunvx</groupId>
+    <artifactId>webmvc_adapter</artifactId>
+    <version>1.x</version>
+</dependency>
+<dependency>
+    <groupId>com.github.wshunvx</groupId>
+    <artifactId>netflix_netty_http</artifactId>
+    <version>1.x</version>
 </dependency>
 ```
-and for Gradle:
+启动类添加注解:
+```java
+@WebmvcServer
+@NettyHttpServer
+@SpringBootApplication
+public class HystrixApplication {
+
+	public static void main(String[] args) {
+		SpringApplication.run(HystrixApplication.class, args);
+	}
+}
+```
+## 启动你的实例
+
+（假设你已经打包并运行了注册中心（进入netflix_server目录，使用mvn clean install，其他的就不多说了）
+
+另外方便你快速看到效果，提供几个测试程序给你；
+
+**前往用例:** [ 点我 ](https://github.com/wshunvx/captain-spring-demo)
 
 ```
-compile "com.netflix.zuul:zuul-core:2.1.5"
+$ http://localhost:8761/
+$ name: wshunvx
+$ password: QRVF68VKEV3B830V
 ```
 
-## Building
+进入控制台就说明你成功了:
 
-To checkout the source and build:
 
-```
-$ git clone git@github.com:Netflix/zuul.git
-$ cd zuul/
-$ ./gradlew build
-```
-
-To do a clean build:
-
-```
-$ ./gradlew clean build
-```
-
-## Running
-
-You can run the [sample app](https://github.com/Netflix/zuul/tree/master/zuul-sample) with this command:
-
-```
-$ ./gradlew run
-```
 
 
