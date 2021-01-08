@@ -47,7 +47,7 @@ eureka:
 它的作用是每个往注册中心注册示例的合法校验票据；
 在生成RSA密钥时产生随机范围
 
-### 示例注册流程
+### 实例注册流程
 
 > 1. 从注册中心管理平台获取注册配置 [http://localhost:8761/#/clusterManagement](http://localhost:8761/#/clusterManagement)
 
