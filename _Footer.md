@@ -1,1 +1,1 @@
-偷个懒
+[1. 能做些什么事情？](https://github.com/wshunvx/captain/wiki/What-can-this-do%3F)
