@@ -69,3 +69,48 @@ eureka:
 
 > 2. 将以上配置添加到你的实例中
 
+在netflix_server中将会检测注册实例基本信息，包括IP、端口、主机名称等，你也可以自定义验证实例：
+
+com.netflix.eureka.found.registry.ProvingInstanceRegistry.java
+
+```java
+public class ProvingInstanceRegistry extends InstanceRegistry implements ApplicationContextAware {
+	...
+	/**
+	* 重写方法
+	*/
+	protected boolean verifyToInstanceIdAndHostName(final InstanceInfo info) {
+		// 验证实例逻辑
+	}
+	...
+}
+```
+
+建议你将验证的信息放在eureka.instance.metadataMap中，自定义metadata：
+
+com.netflix.eureka.http.NettyHttpConfiguration.java
+
+```java
+public class NettyHttpConfiguration {
+	...
+	@Configuration(proxyBeanMethods = false)
+	@ConditionalOnClass(EurekaClientConfig.class)
+	static class EurekaClientConfiguration {
+		/**
+		* 重写方法
+		*/
+		@Bean(destroyMethod = "shutdown")
+		@ConditionalOnMissingBean(value = ApplicationInfoManager.class, search = SearchStrategy.CURRENT)
+		public EurekaClient eurekaClient(ApplicationInfoManager manager, EurekaClientConfig config) {
+			Map<String, String> appMetadata = new HashMap<String, String>();
+			appMetadata.put("name", "value");
+			manager.registerAppMetadata(appMetadata);
+			return new CloudEurekaClient(manager, config, this.optionalArgs, this.context);
+		}
+	}
+	...
+}
+```
+
+
+> 3. 将以上配置添加到你的实例中
