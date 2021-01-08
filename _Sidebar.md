@@ -13,5 +13,5 @@
     * [[服务授权|Core Features#serverAuthManagement]]
     * [[服务列表|Core Features#serviceManagement]]
     * [[节点列表|Core Features#clusterManagement]]
-    * [[API列表|Core Features#hostManagement]]
+    * [[API 列表|Core Features#hostManagement]]
     * [[集群负载|Core Features#clusterFlowManagement]]
