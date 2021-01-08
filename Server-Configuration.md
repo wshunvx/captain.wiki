@@ -113,4 +113,4 @@ public class NettyHttpConfiguration {
 ```
 
 
-> 3. 将以上配置添加到你的实例中
+> 3. 关于实例注册验证到此为止
